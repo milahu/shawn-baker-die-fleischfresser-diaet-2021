@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Die Fleischfresser Diät</title>
+<meta name="generator" content="hocr-to-epub-fxl"/>
+<link rel="canonical" href="https://milahu.github.io/shawn-baker-die-fleischfresser-diaet-2021/index.xhtml"/>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #ccc;
+  }
+  #menu-bar {
+    transform-origin: top left;
+    /* transition: transform 0.1s ease; */
+    z-index: 10;
+  }
+
+  #menu-bar > * {
+    margin-left: 5px;
+    margin-right: 5px;
+    font-size: 16px;
+  }
+
+  #menu-bar button {
+    padding: 5px 10px;
+  }
+
+  #menu-bar input {
+    width: 50px;
+    text-align: center;
+  }
+
+  #menu-bar button,
+  #menu-bar input,
+  #menu-bar > a {
+    display: inline-block;
+    padding: 5px 10px;
+    border: solid 1px #5b5b5b;
+    border-radius: 2px;
+    color: black;
+    text-decoration: none;
+    cursor: default;
+  }
+  #menu-bar button:hover,
+  #menu-bar > a:hover {
+    background: #e5e5e5;
+  }
+
+  #viewer {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    background-color: #e0e0e0;
+    scroll-behavior: smooth;
+  }
+
+  iframe {
+    border: none;
+    flex: 1 1 auto;
+    height: 100%;
+    /* ensure full viewport height */
+    /* height: 100vh; */
+    margin: 0 5px;
+    transform-origin: top center;
+  }
+
+  /* Single-page mode */
+  #viewer.single-page iframe {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Two-page mode */
+  #viewer.two-page iframe {
+    flex: none;
+    width: calc(var(--page-width, 50%) - 5px);
+    margin: 0;
+  }
+
+  #viewer.two-page {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  #viewer.two-page iframe:first-child {
+    margin-left: auto;
+  }
+
+  #viewer.two-page iframe:last-child {
+    margin-right: auto;
+  }
+</style>
+</head>
+<body>
+
+<div id="menu-bar">
+    <button id="prevPage">Previous</button>
+  <button id="nextPage">Next</button>
+  <input type="number" id="pageNumber" min="1" value="1"/>
+  <span id="totalPages"></span>
+  <button id="toggleMode">Spread</button>
+  <a href="x/allpages.xhtml">All Pages</a>
+  <a href="t/fulltext.xhtml">Full Text</a>
+</div>
+
+<noscript id="error-this-ebook-reader-requires-javascript">Error: This ebook reader requires JavaScript</noscript>
+
+<div id="viewer" class="single-page">
+  <iframe id="page1" name="page1" enable-annotation=""></iframe>
+</div>
+
+<script>
+  // <![CDATA[
+
+  // --- CONFIG: list of SVG files ---
+  const svgFiles = [
+'w/001.xhtml',
+'w/002.xhtml',
+'w/003.xhtml',
+'w/004.xhtml',
+'w/005.xhtml',
+'w/006.xhtml',
+'w/007.xhtml',
+'w/008.xhtml',
+'w/009.xhtml',
+'w/010.xhtml',
+'w/011.xhtml',
+'w/012.xhtml',
+'w/013.xhtml',
+'w/014.xhtml',
+'w/015.xhtml',
+'w/016.xhtml',
+'w/017.xhtml',
+'w/018.xhtml',
+'w/019.xhtml',
+'w/020.xhtml',
+'w/021.xhtml',
+'w/022.xhtml',
+'w/023.xhtml',
+'w/024.xhtml',
+'w/025.xhtml',
+'w/026.xhtml',
+'w/027.xhtml',
+'w/028.xhtml',
+'w/029.xhtml',
+'w/030.xhtml',
+'w/031.xhtml',
+'w/032.xhtml',
+'w/033.xhtml',
+'w/034.xhtml',
+'w/035.xhtml',
+'w/036.xhtml',
+'w/037.xhtml',
+'w/038.xhtml',
+'w/039.xhtml',
+'w/040.xhtml',
+'w/041.xhtml',
+'w/042.xhtml',
+'w/043.xhtml',
+'w/044.xhtml',
+'w/045.xhtml',
+'w/046.xhtml',
+'w/047.xhtml',
+'w/048.xhtml',
+'w/049.xhtml',
+'w/050.xhtml',
+'w/051.xhtml',
+'w/052.xhtml',
+'w/053.xhtml',
+'w/054.xhtml',
+'w/055.xhtml',
+'w/056.xhtml',
+'w/057.xhtml',
+'w/058.xhtml',
+'w/059.xhtml',
+'w/060.xhtml',
+'w/061.xhtml',
+'w/062.xhtml',
+'w/063.xhtml',
+'w/064.xhtml',
+'w/065.xhtml',
+'w/066.xhtml',
+'w/067.xhtml',
+'w/068.xhtml',
+'w/069.xhtml',
+'w/070.xhtml',
+'w/071.xhtml',
+'w/072.xhtml',
+'w/073.xhtml',
+'w/074.xhtml',
+'w/075.xhtml',
+'w/076.xhtml',
+'w/077.xhtml',
+'w/078.xhtml',
+'w/079.xhtml',
+'w/080.xhtml',
+'w/081.xhtml',
+'w/082.xhtml',
+'w/083.xhtml',
+'w/084.xhtml',
+'w/085.xhtml',
+'w/086.xhtml',
+'w/087.xhtml',
+'w/088.xhtml',
+'w/089.xhtml',
+'w/090.xhtml',
+'w/091.xhtml',
+'w/092.xhtml',
+'w/093.xhtml',
+'w/094.xhtml',
+'w/095.xhtml',
+'w/096.xhtml',
+'w/097.xhtml',
+'w/098.xhtml',
+'w/099.xhtml',
+'w/100.xhtml',
+'w/101.xhtml',
+'w/102.xhtml',
+'w/103.xhtml',
+'w/104.xhtml',
+'w/105.xhtml',
+'w/106.xhtml',
+'w/107.xhtml',
+'w/108.xhtml',
+'w/109.xhtml',
+'w/110.xhtml',
+'w/111.xhtml',
+'w/112.xhtml',
+'w/113.xhtml',
+'w/114.xhtml',
+'w/115.xhtml',
+'w/116.xhtml',
+'w/117.xhtml',
+'w/118.xhtml',
+'w/119.xhtml',
+'w/120.xhtml',
+'w/121.xhtml',
+'w/122.xhtml',
+'w/123.xhtml',
+'w/124.xhtml',
+'w/125.xhtml',
+'w/126.xhtml',
+'w/127.xhtml',
+'w/128.xhtml',
+'w/129.xhtml',
+'w/130.xhtml',
+'w/131.xhtml',
+'w/132.xhtml',
+'w/133.xhtml',
+'w/134.xhtml',
+'w/135.xhtml',
+'w/136.xhtml',
+'w/137.xhtml',
+'w/138.xhtml',
+'w/139.xhtml',
+'w/140.xhtml',
+'w/141.xhtml',
+'w/142.xhtml',
+'w/143.xhtml',
+'w/144.xhtml',
+'w/145.xhtml',
+'w/146.xhtml',
+'w/147.xhtml',
+'w/148.xhtml',
+'w/149.xhtml',
+'w/150.xhtml',
+'w/151.xhtml',
+'w/152.xhtml',
+'w/153.xhtml',
+'w/154.xhtml',
+'w/155.xhtml',
+'w/156.xhtml',
+'w/157.xhtml',
+'w/158.xhtml',
+'w/159.xhtml',
+'w/160.xhtml',
+'w/161.xhtml',
+'w/162.xhtml',
+'w/163.xhtml',
+'w/164.xhtml',
+'w/165.xhtml',
+'w/166.xhtml',
+'w/167.xhtml',
+'w/168.xhtml',
+'w/169.xhtml',
+'w/170.xhtml',
+'w/171.xhtml',
+'w/172.xhtml',
+'w/173.xhtml',
+'w/174.xhtml',
+'w/175.xhtml',
+'w/176.xhtml',
+'w/177.xhtml',
+'w/178.xhtml',
+'w/179.xhtml',
+'w/180.xhtml',
+'w/181.xhtml',
+'w/182.xhtml',
+'w/183.xhtml',
+'w/184.xhtml',
+'w/185.xhtml',
+'w/186.xhtml',
+'w/187.xhtml',
+'w/188.xhtml',
+'w/189.xhtml',
+'w/190.xhtml',
+'w/191.xhtml',
+'w/192.xhtml',
+'w/193.xhtml',
+'w/194.xhtml',
+'w/195.xhtml',
+'w/196.xhtml',
+'w/197.xhtml',
+'w/198.xhtml',
+'w/199.xhtml',
+'w/200.xhtml',
+'w/201.xhtml',
+'w/202.xhtml',
+'w/203.xhtml',
+'w/204.xhtml',
+'w/205.xhtml',
+'w/206.xhtml',
+'w/207.xhtml',
+'w/208.xhtml',
+'w/209.xhtml',
+'w/210.xhtml',
+'w/211.xhtml',
+'w/212.xhtml',
+'w/213.xhtml',
+'w/214.xhtml',
+'w/215.xhtml',
+'w/216.xhtml',
+'w/217.xhtml',
+'w/218.xhtml',
+'w/219.xhtml',
+'w/220.xhtml',
+'w/221.xhtml',
+'w/222.xhtml',
+'w/223.xhtml',
+'w/224.xhtml',
+'w/225.xhtml',
+'w/226.xhtml',
+'w/227.xhtml',
+'w/228.xhtml',
+'w/229.xhtml',
+'w/230.xhtml',
+'w/231.xhtml',
+'w/232.xhtml',
+'w/233.xhtml',
+'w/234.xhtml',
+'w/235.xhtml',
+'w/236.xhtml',
+'w/237.xhtml',
+'w/238.xhtml',
+'w/239.xhtml',
+'w/240.xhtml',
+'w/242.xhtml',
+'w/243.xhtml',
+];
+
+  let currentPage = 1; // 1-based
+  const totalPages = svgFiles.length;
+
+  const viewer = document.getElementById('viewer');
+  const pageNumberInput = document.getElementById('pageNumber');
+  const totalPagesSpan = document.getElementById('totalPages');
+  const toggleBtn = document.getElementById('toggleMode');
+
+  totalPagesSpan.textContent = `/ ${totalPages}`;
+
+  let twoPageMode = false; // single-page default
+
+  function createIframe(id) {
+    const iframe = document.createElement('iframe');
+    iframe.id = id;
+    iframe.setAttribute("name", id);
+    // enable hypothesis annotations in iframe
+    // https://h.readthedocs.io/projects/client/en/latest/publishers/embedding.html
+    iframe.setAttribute("enable-annotation", "");
+    viewer.appendChild(iframe);
+    return iframe;
+  }
+
+  function getIframe(index) {
+    return document.getElementById(index);
+  }
+
+  function loadPages() {
+    let page1 = document.getElementById('page1');
+    if (!page1) page1 = createIframe('page1');
+
+    let page2 = document.getElementById('page2');
+    if (twoPageMode && !page2) page2 = createIframe('page2');
+    if (!twoPageMode && page2) page2.remove();
+
+    // reduce white flash on page load in dark mode
+    // wait extra 100ms to avoid white flash from text layer
+    page1.style.visibility = "hidden";
+    page1.onload = () => { setTimeout(() => { page1.style.visibility = "visible"; }, 100); };
+    if (twoPageMode) {
+      page2.style.visibility = "hidden";
+      page2.onload = () => { setTimeout(() => { page2.style.visibility = "visible"; }, 100); };
+    }
+
+    if (twoPageMode) {
+      // Compute spread: left = even page
+      const leftIndex = spreadStart() - 1;
+      const rightIndex = leftIndex + 1;
+
+      sizeSpread();
+      for (const [frame, index] of [[page1, leftIndex], [page2, rightIndex]]) {
+        frame.style.height = '';
+        frame.src = svgFiles[index] ? svgFiles[index] + '?spread' : 'about:blank';
+      }
+
+    } else {
+      page1.style.height = "";
+      page1.src = svgFiles[currentPage - 1] || '';
+    }
+
+    pageNumberInput.value = currentPage;
+    viewer.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+
+  function goToPage(page, fromHash = false) {
+    // if (page < 1) page = 1; // limit
+    // if (page > totalPages) page = totalPages; // limit
+    if (page < 1) page = totalPages; // overflow
+    if (page > totalPages) page = 1; // overflow
+    currentPage = page;
+    loadPages();
+    // update hash if user navigated via buttons/input/etc.
+    if (!fromHash) {
+      history.replaceState(null, '', `#${currentPage}`);
+    }
+  }
+
+  // Page zero is the blank left side of the cover spread.
+  function spreadStart() {
+    return currentPage - currentPage % 2;
+  }
+
+  function nextPage() {
+    if (twoPageMode) goToPage(spreadStart() + 2);
+    else goToPage(currentPage + 1);
+  }
+
+  function prevPage() {
+    if (twoPageMode) goToPage(currentPage === 1 ? totalPages : Math.max(1, spreadStart() - 2));
+    else goToPage(currentPage - 1);
+  }
+
+  function updateMode() {
+    viewer.className = twoPageMode ? 'two-page' : 'single-page';
+    toggleBtn.textContent = twoPageMode ? 'Page' : 'Spread';
+    loadPages();
+  }
+
+  document.getElementById('prevPage').addEventListener('click', prevPage);
+  document.getElementById('nextPage').addEventListener('click', nextPage);
+  pageNumberInput.addEventListener('change', () => goToPage(parseInt(pageNumberInput.value)));
+  toggleBtn.addEventListener('click', () => {
+    twoPageMode = !twoPageMode;
+    updateMode();
+  });
+
+  // Only the top-level window can estimate browser zoom from outerWidth.
+  function sizeSpread() {
+    if (!twoPageMode) return;
+    const zoom = Math.round(window.outerWidth / window.innerWidth * 100) / 100 || 1;
+    viewer.style.setProperty('--page-width', `${zoom * 50}%`);
+  }
+  window.addEventListener('resize', sizeSpread);
+
+  function scrollReader(up) {
+    if (twoPageMode) viewer.scrollBy({top: up ? -50 : 50, behavior: 'smooth'});
+    else getIframe('page1').contentWindow.postMessage({type: 'reader-scroll', up}, '*');
+  }
+
+  // Keyboard navigation
+  function turnPage(key) {
+    if (key === 'arrowleft' || key === 's') prevPage();
+    else if (key === 'arrowright' || key === 'f') nextPage();
+    else return false;
+    return true;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
+    const key = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'e', 'd'].includes(key)) {
+      scrollReader(key === 'arrowup' || key === 'e');
+    } else if (!turnPage(key)) return;
+    e.preventDefault();
+  });
+
+  // prevent toolbar zoom
+  let lastDevicePixelRatio = window.devicePixelRatio;
+  function updateToolbarScale() {
+    const ratio = window.devicePixelRatio;
+    const toolbar = document.getElementById('menu-bar');
+    // Apply inverse scale so the toolbar stays 1:1 visually
+    toolbar.style.transform = `scale(${1 / ratio})`;
+    // scale toolbar height
+    // 40px = height + padding = 30px + 2*5px
+    toolbar.style.marginBottom = `${((1 / ratio) - 1) * 40}px`;
+    // Compensate for layout shrink (otherwise the scaled bar no longer spans full width)
+    toolbar.style.width = `${100 * ratio}%`;
+    lastDevicePixelRatio = ratio;
+  }
+  updateToolbarScale();
+  // Monitor for zoom changes (devicePixelRatio changes)
+  window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+    .addEventListener('change', updateToolbarScale);
+  // Also poll periodically as fallback (some browsers don't fire the event reliably)
+  setInterval(() => {
+    if (window.devicePixelRatio !== lastDevicePixelRatio) {
+      updateToolbarScale();
+    }
+  }, 1000);
+
+  function getPageFromHash() {
+    const match = location.hash.match(/^#(\d+)/);
+    return match ? parseInt(match[1], 10) : null;
+  }
+
+  // Initial load: get page number from URL fragment ID
+  const initialPage = getPageFromHash();
+  if (initialPage && initialPage >= 1 && initialPage <= totalPages) {
+    currentPage = initialPage;
+  }
+
+  // Initial load
+  updateMode();
+
+  // Make sure the hash is correct (e.g. if user loaded without one)
+  history.replaceState(null, '', `#${currentPage}`);
+
+  // --- URL fragment synchronization ---
+  // When URL hash changes, navigate to that page
+  window.addEventListener('hashchange', () => {
+    const pageFromHash = getPageFromHash();
+    if (pageFromHash && pageFromHash !== currentPage) {
+      goToPage(pageFromHash, true);
+    }
+  });
+
+  // Only accept navigation from the current page frames.
+  window.addEventListener("message", (event) => {
+    const frame = Array.from(viewer.querySelectorAll('iframe')).find(
+      frame => frame.contentWindow === event.source
+    );
+    if (!frame || !event.data) return;
+    if (twoPageMode && event.data.type === "spread-height" && event.data.href === frame.src) {
+      frame.style.height = `${event.data.height}px`;
+    }
+    if (event.data.type === "iframe-page-key" && typeof event.data.key === "string") {
+      const key = event.data.key.toLowerCase();
+      if (['arrowup', 'arrowdown', 'e', 'd'].includes(key)) {
+        scrollReader(key === 'arrowup' || key === 'e');
+      } else turnPage(key);
+    }
+    if (event.data.type === "iframe-link-click") {
+      const match = /\/OEBPS\/(\d+).xhtml$/.exec(event.data.href);
+      if (match) {
+        const pageNum = Number(match[1]);
+        // load page again to update menu
+        goToPage(pageNum);
+      }
+      else {
+        console.error("error: iframe navigated to unrecognized URL:", event.data.href);
+      }
+    }
+  });
+
+  // ]]>
+
+</script>
+
+</body>
+</html>
