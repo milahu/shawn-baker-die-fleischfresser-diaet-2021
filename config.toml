@@ -1,3 +1,15 @@
+title = "Die Fleischfresser Diät"
+asin = 3962572007
+store_url = "https://www.amazon.de/dp/3962572007"
+author = "Shawn Baker"
+subtitle = "Das Carnivoren-Ernährungsprogramm für Fleischliebhaber"
+# publisher = "Unimedica ein Imprint der Narayana Verlag"
+publisher = "Unimedica (Narayana Verlag)"
+language = "de"
+date = "2021-01-26"
+edition = 1
+extent = "240 pages"
+
 # Book metadata. Uncomment the fields that apply.
 # title = ""
 # subtitle = ""
@@ -22,7 +34,10 @@
 # language = "en"
 # isbn = "" # Use a string to preserve leading zeroes.
 # which pages contain the book's ISBN number
+isbn = 9783962572006
 isbn_pages = [
+    4,
+    { expr = "{cover_outside_backspine_page}" },
     # 4,
     # { expr = "{cover_outside_backspine_page}" },
     # { expr = "{jacket_outside_backspine_page}" },
@@ -33,11 +48,61 @@ isbn_pages = [
 # store_url = ""
 # cover_image = "075-level/001.tiff"
 description = """
+Hier ist sie die Ernährungs-Strategie,
+die alle Diätpläne auf den Kopf stellt.
+
+Ihr Programm: Klarheit statt Komplexität.
+Wenn wir nur Fleisch und tierische Lebensmittel essen,
+versorgen wir unseren Körper bereits
+mit allen wesentlichen Nährstoffen.
+
+Auf seiner Mission,
+Ernährungstheorien evolutionswissenschaftlich zu hinterfragen,
+stellt Arzt und Spitzenathlet Dr. Shawn Baker
+in "Die Fleischfresser-Diät" fest:
+Fleisch, Eier, Fisch und Milchprodukte
+helfen bei gesundheitlichen Problemen.
+Die Liste reicht von Rheuma, Asthma,
+Chronischem Erschöpfungssyndrom oder Parkinson,
+über Diabetes,
+bis hin zu Hautkrankheiten wie Psoriasis,
+und Darmerkrankungen wie Morbus Crohn
+und Leaky-Gut-Syndrom.
+Auch Autoimmunerkrankungen wie Hashimoto
+oder psychische Beschwerden wie Depressionen,
+ADHS und Angststörungen erfahren Linderung.
+
+Dieses kraftvolle Buch liefert Argumente dafür, dass
+
+- tierische Lebensmittel wahre Superfoods sind
+  und Carnosin, Carnitin, Kreatin, Zink, Vitamin B12 usw. enthalten
+- die carnivore Ernährung in Bezug auf
+  die Versorgung mit Vitaminen und Mineralstoffen,
+  Lebenserwartung, Cholesterin,
+  Krebs oder Ballaststoffe besser als ihr Ruf ist
+- die Fleischindustrie den
+  Klimawandel weniger stark verursacht als behauptet
+- es Erfolge beim Gewichtsverlust gibt
+  (9 authentische Storys von Carnivoren)
+
+"Die Fleischfresser-Diät" wird all jenen
+in Fleisch und Blut übergehen,
+die in ihrer Ernährung den Paradigmenwechsel vollziehen
+und einen Turbo-Boost in Sachen Performance erhalten wollen.
+
+"Wenn Sie gesundheitliche Probleme haben
+oder als Sportler einen Wettkampfvorteil suchen,
+sind Sie bei Shawn Baker an der richtigen Adresse.
+Er lässt seine sportlichen Leistungen,
+sein wissenschaftliches und medizinisches Fachwissen
+und seine Erfolgsgeschichten für sich sprechen."
+(Brad Kearns, New-York-Times-Bestseller-Autor,
+Triathlet und Blogger)
 """
 
 # number of pages between front cover and back cover
 # NOTE this can be more than "extent" due to extra empty pages
-num_pages = 0
+num_pages = 240
 
 # For complex books, list parts in physical order instead of setting num_pages.
 # Their lengths override num_pages (including the placeholder above).
@@ -86,8 +151,12 @@ main_part_cover_page = 3
 
 # paperback, aka: softcover, softback, perfect binding
 # hardcover, aka: hardback, hardbound, casebound, case and jacket
-cover_type = "paperback"
-# cover_type = "hardcover"
+# cover_type = "paperback"
+# the cover is a weird mix between "hardcover" and "softcover"
+# it has the dimensions and cotton-bookmark and binding of a hardcover
+# and the spine is slightly curved
+# but the actual cover pages are rather soft carton
+cover_type = "hardcover"
 # cover_type = "none"
 
 # Cover pages follow the content pages.
@@ -134,26 +203,46 @@ cover_has_jacket = false
 
 extra_cover_pages = []
 
-color_pages = []
+# FIXME only some pages are color pages
+# color_pages = []
+color_pages = "all"
 
 # image_pages defaults to color_pages, including the covers.
+
+todo_create_lightmode_pages = [
+    "2-5",
+    238,
+]
 
 
 
 # Physical dimensions before unbinding.
-page_width_mm = 0
-page_height_mm = 0
-pages_block_depth_mm = 0
+# TODO 169 or 170?
+# this book has a "signatures binding"
+# so the page width varies between 169 and 170 mm
+# this is especially relevant for this book
+# because some pages have borderless prints:
+# - red background: pages 2 4 5 238
+# - black background: pages 3
+# - photograph: pages 6 29 203
+page_width_mm = 170
+page_height_mm = 240
+pages_block_depth_mm = 14.4
 
 # Override the default softcover allowances if needed.
-book_width_mm = { expr = "{page_width_mm} + 0.5" }
-book_height_mm = { expr = "{page_height_mm}" }
-book_depth_mm = { expr = "{pages_block_depth_mm} + 0.6" }
+book_width_mm = 178
+book_height_mm = 244
+book_depth_mm = 17.4
 
 book_weight_gram = 0
 
 # Unbinding removes 5 mm by default. Override individual widths when measured.
-unbinded_page_width_mm = { expr = "{page_width_mm} - 5" }
+# NOTE some pages have borderless prints
+# (pages 2-6,29,203,238)
+# so this book was partially unbinded
+# by cutting the signature in half
+# (lossless unbinding)
+unbinded_page_width_mm = { expr = "{page_width_mm} - 0" }
 
 # true: all pages have borderless prints
 # borderless_print = true
@@ -172,7 +261,7 @@ max_scan_height_mm = 355.567
 
 # scan_top_edge: the physical edge fed into the scanner first
 # scan_top_edge: "inside" | "top" | "outside" | "bottom"
-scan_top_edge = "inside"
+scan_top_edge = "top"
 
 outside_edge_detection_min_margin_mm = 2.0
 
@@ -188,8 +277,8 @@ scan_format = "tiff"
 # see also:
 # scanimage --help --device-name="your_device_name"
 
-scan_mode = "True Gray"
-# scan_mode = "24bit Color[Fast]"
+# scan_mode = "True Gray"
+scan_mode = "24bit Color[Fast]"
 
 scan_source = "Automatic Document Feeder(left aligned,Duplex)"
 
@@ -303,8 +392,8 @@ tessdata_base_url = "https://github.com/tesseract-ocr/tessdata_best/raw/main"
 # epub_text_format = "html"
 # epub_images_directory_path = "w"
 
-github_repo_owner = ""
-github_repo_name = ""
+github_repo_owner = "milahu"
+github_repo_name = "shawn-baker-die-fleischfresser-diaet-2021"
 # Extra repository topics in addition to epub-fxl-files and the language topic.
 git_repo_tags = []
 # URLs can reference other top-level config values by name.
